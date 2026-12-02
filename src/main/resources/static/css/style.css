@@ -1,0 +1,102 @@
+:root {
+  --hms-primary: #2563eb;
+  --hms-primary-dark: #1d4ed8;
+  --hms-ink: #172b4d;
+  --hms-muted: #64748b;
+  --hms-line: #e2e8f0;
+  --hms-surface: #ffffff;
+  --hms-bg: #f3f7fc;
+}
+* { box-sizing: border-box; }
+body { background: radial-gradient(ellipse at top left, #eaf2ff 0, transparent 42%), var(--hms-bg); color: var(--hms-ink); font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; min-height: 100vh; }
+.navbar { background: linear-gradient(105deg, #1d4ed8, #2563eb 58%, #3b82f6) !important; box-shadow: 0 5px 18px rgba(37, 99, 235, .18); padding: .9rem 0; }
+.navbar .container { flex-wrap: wrap; gap: .5rem 1rem; }
+.navbar-brand { letter-spacing: -.025em; font-size: 1.25rem; }
+main.container { max-width: 1380px; }
+header h2 { font-weight: 750; letter-spacing: -.035em; color: #183153; }
+header p { color: var(--hms-muted) !important; }
+.nav-tabs { border-bottom: 1px solid #dce5f1; gap: .35rem; }
+.nav-tabs .nav-link { color: #526783; border: 1px solid transparent; border-radius: 11px 11px 0 0; font-weight: 650; padding: .8rem 1.1rem; transition: color .15s ease, background .15s ease; }
+.nav-tabs .nav-link:hover { background: #eaf1fb; color: var(--hms-primary-dark); }
+.nav-tabs .nav-link.active { color: var(--hms-primary); background: #fff; border-color: #dce5f1 #dce5f1 #fff; box-shadow: inset 0 3px 0 var(--hms-primary); }
+.panel, .stat-card { background: var(--hms-surface); border: 1px solid var(--hms-line); border-radius: 16px; box-shadow: 0 8px 26px rgba(28, 52, 84, .055); }
+.panel { padding: clamp(1rem, 2.2vw, 1.6rem) !important; }
+.stat-card { border-left: 4px solid var(--hms-primary); padding: 22px; height: 100%; transition: transform .16s ease, box-shadow .16s ease; }
+.stat-card:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(28, 52, 84, .09); }
+.stat-number { color: #17365f; font-size: 2.35rem; font-weight: 800; letter-spacing: -.04em; line-height: 1.2; margin-top: .25rem; }
+.card, .modal-content { border: 1px solid var(--hms-line); border-radius: 15px; box-shadow: 0 8px 24px rgba(28, 52, 84, .05); }
+.form-label { color: #344b69; font-weight: 650; margin-bottom: .45rem; }
+.form-control, .form-select { border-color: #d5dfec; border-radius: 9px; min-height: 42px; color: #213b5d; background-color: #fff; }
+.form-control:focus, .form-select:focus { border-color: #7aa7ff; box-shadow: 0 0 0 .22rem rgba(37, 99, 235, .13); }
+.form-control::placeholder { color: #94a3b8; }
+.btn { border-radius: 9px; font-weight: 600; padding: .55rem .95rem; transition: transform .12s ease, box-shadow .12s ease; }
+.btn-primary { background: var(--hms-primary); border-color: var(--hms-primary); box-shadow: 0 3px 9px rgba(37, 99, 235, .16); }
+.btn-primary:hover { background: var(--hms-primary-dark); border-color: var(--hms-primary-dark); transform: translateY(-1px); }
+.alert { border-radius: 11px; border-width: 1px; box-shadow: 0 4px 14px rgba(28, 52, 84, .035); }
+.alert-info { background: #eff8ff; border-color: #c8e5ff; color: #285b87; }
+.table-responsive { border-radius: 10px; }
+.table { --bs-table-bg: transparent; margin-bottom: 0; vertical-align: middle; }
+.table thead th { background: #edf3fb; color: #2c4565; font-size: .9rem; font-weight: 750; white-space: nowrap; border-bottom-color: #d8e3f0; padding: .85rem .75rem; }
+.table tbody td { color: #344b69; padding: .8rem .75rem; border-color: #e7edf5; }
+.table tbody tr:hover td { background: #f7faff; }
+.empty-state { color: #718096; padding: 28px 10px !important; text-align: center; }
+@media (max-width: 768px) {
+  .navbar .text-white { font-size: .85rem; }
+  .nav-tabs { overflow-x: auto; flex-wrap: nowrap !important; }
+  .nav-tabs .nav-link { white-space: nowrap; padding: .7rem .85rem; }
+  header h2 { font-size: 1.65rem; }
+}
+
+/* Left-hand application navigation */
+.workspace-layout { display: flex; align-items: flex-start; gap: 1.35rem; margin-top: 1.25rem; }
+.app-sidebar { flex: 0 0 238px; width: 238px; min-height: 590px; padding: 1rem .8rem; background: #fff; border: 1px solid #e0e8f3; border-radius: 16px; box-shadow: 0 8px 26px rgba(28,52,84,.06); display: flex; flex-direction: column; }
+.sidebar-heading { padding: .35rem .8rem .8rem; color: #91a0b5; font-size: .72rem; font-weight: 800; letter-spacing: .12em; }
+.app-sidebar .nav { gap: .35rem; }
+.app-sidebar .nav-link { display: flex; align-items: center; gap: .75rem; width: 100%; text-align: left; padding: .78rem .85rem; border-radius: 10px; color: #526783; font-weight: 650; background: transparent; border: 0; }
+.app-sidebar .nav-link:hover { background: #f0f5ff; color: #1d4ed8; }
+.app-sidebar .nav-link.active { color: #fff; background: linear-gradient(110deg,#2563eb,#3b82f6); box-shadow: 0 5px 13px rgba(37,99,235,.2); }
+.side-icon { display: inline-flex; align-items: center; justify-content: center; width: 24px; font-size: 1.15rem; }
+.sidebar-note { margin-top: auto; border-top: 1px solid #edf1f7; padding: 1rem .8rem .25rem; display: flex; flex-direction: column; gap: .2rem; color: #516781; font-size: .82rem; }
+.sidebar-note span { color: #91a0b5; font-size: .75rem; }
+.workspace-content { min-width: 0; flex: 1 1 auto; }
+.workspace-content .tab-content { min-width: 0; }
+#alertBox { margin-top: .6rem; }
+@media (max-width: 900px) {
+  .workspace-layout { gap: .75rem; }
+  .app-sidebar { flex-basis: 205px; width: 205px; }
+}
+@media (max-width: 650px) {
+  .workspace-layout { display: block; }
+  .app-sidebar { width: 100%; min-height: 0; margin-bottom: 1rem; padding: .7rem; }
+  .app-sidebar .nav { display: grid !important; grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .app-sidebar .nav-link { padding: .65rem .55rem; font-size: .88rem; }
+  .sidebar-note { display: none; }
+}
+
+/* Use the available viewport width so the sidebar sits at the far left,
+   rather than inside a centered Bootstrap container. */
+main.container {
+  width: 100%;
+  max-width: none !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  padding-left: 16px !important;
+  padding-right: 16px !important;
+}
+.workspace-layout {
+  width: 100%;
+  margin-left: 0;
+  margin-right: 0;
+  gap: 1rem;
+}
+.app-sidebar {
+  flex: 0 0 238px;
+  margin-left: 0;
+}
+.workspace-content {
+  flex: 1 1 0;
+  width: calc(100% - 254px);
+}
+@media (max-width: 650px) {
+  .workspace-content { width: 100%; }
+}
