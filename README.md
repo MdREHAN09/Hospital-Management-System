@@ -120,19 +120,25 @@ All patient data is fetched from and saved to MySQL through the REST API. No har
 ## Application Screenshots
 
 ### Dashboard
-![Hospital Management System Dashboard](screenshots/01-Dashboard.png)
+<img width="1917" height="865" alt="01-Dashboard" src="https://github.com/user-attachments/assets/ad1d6170-c716-4b25-a380-c74173997eff" />
+
 
 ### Add Patient
-![Add Patient](screenshots/02-Add%20Patient.png)
+<img width="1917" height="862" alt="02-Add Patient" src="https://github.com/user-attachments/assets/d1dd6dd4-03a5-4bf8-ac56-c9e46aaab9cb" />
+
 
 ### Update Patient
-![Update Patient](screenshots/03-Update%20Patient.png)
+<img width="1917" height="870" alt="03-Update Patient" src="https://github.com/user-attachments/assets/683dd2af-c3c0-4031-b127-7638fac0bf2b" />
+
 
 ### Delete Patient
-![Delete Patient](screenshots/04-Delete%20Patient.png)
+<img width="1917" height="867" alt="04-Delete Patient" src="https://github.com/user-attachments/assets/e6515e9c-ca9b-4557-8a27-47ac264fdb8a" />
+
 
 ### View Patients
-![View Patients](screenshots/05-View%20Patients.png)
+<img width="1915" height="870" alt="05-View Patients" src="https://github.com/user-attachments/assets/f8514023-3e1c-46a9-b6f5-263c8725a4ec" />
+
 
 ### Patient Reports
-![Patient Reports](screenshots/06-Reports.png)
+<img width="1917" height="867" alt="06-Reports" src="https://github.com/user-attachments/assets/cabbb205-16ea-4a41-bc8d-ed8ed05bb764" />
+
