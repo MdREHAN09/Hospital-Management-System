@@ -116,3 +116,23 @@ All patient data is fetched from and saved to MySQL through the REST API. No har
 - Navigation actions are arranged in a left-side vertical sidebar (responsive on mobile).
 - Patient names are validated live; numeric-only names and special characters are rejected with a clear message on Add and Update.
 - Backend DTO applies the same patient-name rule.
+
+## Application Screenshots
+
+### Dashboard
+![Hospital Management System Dashboard](screenshots/01-Dashboard.png)
+
+### Add Patient
+![Add Patient](screenshots/02-Add%20Patient.png)
+
+### Update Patient
+![Update Patient](screenshots/03-Update%20Patient.png)
+
+### Delete Patient
+![Delete Patient](screenshots/04-Delete%20Patient.png)
+
+### View Patients
+![View Patients](screenshots/05-View%20Patients.png)
+
+### Patient Reports
+![Patient Reports](screenshots/06-Reports.png)
