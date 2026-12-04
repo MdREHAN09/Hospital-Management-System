@@ -242,7 +242,7 @@ The application is deployed on Railway.
 **Name:** Mohammed Rehan\
 **Department:** Computer Science and Engineering (CSE)\
 **College:** Alva's Institute of Engineering & Technology\
-**USN / Roll Number:** Add your USN here
+**USN / Roll Number:** 4AL24CS127
 
 ------------------------------------------------------------------------
 
