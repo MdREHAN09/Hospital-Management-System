@@ -191,33 +191,35 @@ them to this table.
 Place the latest application screenshots in the `screenshots/` folder.
 Update these paths if your repository uses different filenames.
 
-### Dashboard
 
-![Hospital Management System Dashboard](screenshots/01%20dashboard.png)
+
+## Application Screenshots
+
+### Dashboard
+<img width="1917" height="865" alt="01-Dashboard" src="https://github.com/user-attachments/assets/ad1d6170-c716-4b25-a380-c74173997eff" />
+
 
 ### Add Patient
+<img width="1917" height="862" alt="02-Add Patient" src="https://github.com/user-attachments/assets/d1dd6dd4-03a5-4bf8-ac56-c9e46aaab9cb" />
 
-![Add Patient](screenshots/02%20add%20patient.png)
 
 ### Update Patient
+<img width="1917" height="870" alt="03-Update Patient" src="https://github.com/user-attachments/assets/683dd2af-c3c0-4031-b127-7638fac0bf2b" />
 
-![Update Patient](screenshots/03%20update%20patient.png)
 
 ### Delete Patient
+<img width="1917" height="867" alt="04-Delete Patient" src="https://github.com/user-attachments/assets/e6515e9c-ca9b-4557-8a27-47ac264fdb8a" />
 
-![Delete Patient](screenshots/04%20delete%20patient.png)
 
 ### View Patients
+<img width="1915" height="870" alt="05-View Patients" src="https://github.com/user-attachments/assets/f8514023-3e1c-46a9-b6f5-263c8725a4ec" />
 
-![View Patients](screenshots/05%20view%20patients.png)
 
-### Reports
+### Patient Reports
+<img width="1917" height="867" alt="06-Reports" src="https://github.com/user-attachments/assets/cabbb205-16ea-4a41-bc8d-ed8ed05bb764" />
 
-![Reports](screenshots/06%20reports.png)
 
-### Validation
 
-![Form Validation](screenshots/07%20validation.png)
 
 ## Deployment
 
@@ -246,30 +248,3 @@ The application is deployed on Railway.
 
 If you find an issue or have a suggestion, please open an issue in the
 GitHub repository.
-
-
-## Application Screenshots
-
-### Dashboard
-<img width="1917" height="865" alt="01-Dashboard" src="https://github.com/user-attachments/assets/ad1d6170-c716-4b25-a380-c74173997eff" />
-
-
-### Add Patient
-<img width="1917" height="862" alt="02-Add Patient" src="https://github.com/user-attachments/assets/d1dd6dd4-03a5-4bf8-ac56-c9e46aaab9cb" />
-
-
-### Update Patient
-<img width="1917" height="870" alt="03-Update Patient" src="https://github.com/user-attachments/assets/683dd2af-c3c0-4031-b127-7638fac0bf2b" />
-
-
-### Delete Patient
-<img width="1917" height="867" alt="04-Delete Patient" src="https://github.com/user-attachments/assets/e6515e9c-ca9b-4557-8a27-47ac264fdb8a" />
-
-
-### View Patients
-<img width="1915" height="870" alt="05-View Patients" src="https://github.com/user-attachments/assets/f8514023-3e1c-46a9-b6f5-263c8725a4ec" />
-
-
-### Patient Reports
-<img width="1917" height="867" alt="06-Reports" src="https://github.com/user-attachments/assets/cabbb205-16ea-4a41-bc8d-ed8ed05bb764" />
-
