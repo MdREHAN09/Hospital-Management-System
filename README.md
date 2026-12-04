@@ -1,121 +1,252 @@
 # Hospital Management System
 
-A four-layer Spring Boot REST API with MySQL persistence and a Bootstrap 5 + Vanilla JavaScript frontend.
+A web-based Hospital Management System built with **Java Spring Boot,
+Spring Data JPA, MySQL, HTML, CSS, JavaScript, and Bootstrap 5**. It
+provides a responsive interface for managing patient records and viewing
+reports.
 
-## Requirements
-- JDK 17 or later
-- Maven 3.6+
-- MySQL Server / MySQL Workbench
-- Eclipse IDE (or another Java IDE)
+## Live Demo
 
-## 1. Configure MySQL
-Create the database in MySQL Workbench:
+**Deployed Application:**
+<https://hospital-management-system-production-1.up.railway.app/>
 
-```sql
+## Features
+
+-   Dashboard for patient-management summaries
+-   Add patients with name, age, gender, admission date, ailment, and
+    assigned doctor
+-   Automatic patient ID generation by the database
+-   Update patient details
+-   Delete patient records
+-   View patient records
+-   Patient reports
+-   Form validation for required fields and admission dates
+-   Responsive Bootstrap-based interface
+
+## Technologies Used
+
+  Layer             Technology
+  ----------------- -----------------------------------------
+  Frontend          HTML5, CSS3, JavaScript, Bootstrap 5
+  Backend           Java 17+, Spring Boot 3.5.6, Spring Web
+  Persistence       Spring Data JPA, Hibernate
+  Database          MySQL
+  Build Tool        Apache Maven
+  Server            Embedded Apache Tomcat
+  Deployment        Railway
+  Version Control   Git and GitHub
+
+## Project Structure
+
+``` text
+HospitalManagementSystem/
+├── src/
+│   └── main/
+│       ├── java/com/example/hospital/
+│       │   ├── HospitalApplication.java
+│       │   ├── controller/
+│       │   ├── service/
+│       │   ├── repository/
+│       │   ├── model/
+│       │   └── dto/
+│       └── resources/
+│           ├── static/
+│           │   ├── index.html
+│           │   ├── css/
+│           │   └── js/
+│           └── application.properties
+├── database/
+├── screenshots/
+├── pom.xml
+├── .gitignore
+└── README.md
+```
+
+## Patient Details
+
+  Field             Description
+  ----------------- -------------------------------------
+  Patient ID        Automatically generated database ID
+  Patient Name      Patient's name
+  Age               Patient's age
+  Gender            Male, Female, or Other
+  Admission Date    Date of admission
+  Ailment           Patient's reported ailment
+  Assigned Doctor   Doctor assigned to the patient
+
+## Validation Rules
+
+-   Patient name is required and accepts letters, spaces, hyphens, and
+    apostrophes.
+-   Age is required.
+-   Gender is required.
+-   Admission date is required and must be today or an earlier date.
+-   Ailment is required.
+-   Assigned doctor is required.
+
+## Database Setup
+
+### 1. Install MySQL
+
+Install MySQL Server and MySQL Workbench, or use another
+MySQL-compatible client.
+
+### 2. Create the database
+
+``` sql
 CREATE DATABASE hospital_db;
 ```
 
-## 2. Configure database credentials
-Open `src/main/resources/application.properties` and replace:
+The application uses a `patients` table. Spring Data JPA/Hibernate can
+create or update the table when the configured schema-generation setting
+is enabled.
 
-```properties
-spring.datasource.password=${DB_PASSWORD:YOUR_MYSQL_PASSWORD}
+### 3. Configure the database connection
+
+Configure `src/main/resources/application.properties` using environment
+variables. Example:
+
+``` properties
+spring.datasource.url=${DB_URL:jdbc:mysql://localhost:3306/hospital_db}
+spring.datasource.username=${DB_USERNAME:root}
+spring.datasource.password=${DB_PASSWORD}
+spring.jpa.hibernate.ddl-auto=update
+spring.jpa.show-sql=true
+server.port=${PORT:8080}
 ```
 
-with your actual local MySQL password, for example:
+Set `DB_URL`, `DB_USERNAME`, and `DB_PASSWORD` to match your local MySQL
+configuration. On Railway, configure these variables in the service's
+**Variables** tab and use Railway variable references for the MySQL
+service.
 
-```properties
-spring.datasource.password=your_actual_password
+  Variable        Purpose
+  --------------- ---------------------------------------
+  `DB_URL`        JDBC connection URL
+  `DB_USERNAME`   MySQL username
+  `DB_PASSWORD`   MySQL password
+  `PORT`          Port supplied by the hosting platform
+
+**Security:** Never commit database passwords, private URLs, API keys,
+or other secrets to this repository.
+
+## How to Run Locally
+
+### Prerequisites
+
+-   JDK 17 or later
+-   Apache Maven 3.9 or later
+-   MySQL Server
+-   Git
+
+### 1. Clone the repository
+
+``` bash
+git clone https://github.com/MdREHAN09/Hospital-Management-System.git
+cd Hospital-Management-System
 ```
 
-Do not share your database password. You can alternatively set `DB_URL`, `DB_USERNAME`, and `DB_PASSWORD` as environment variables.
+### 2. Create the database
 
-## 3. Import into Eclipse
-1. Extract the ZIP file.
-2. Open Eclipse.
-3. Select **File → Import → Existing Maven Projects**.
-4. Select the extracted `HospitalManagementSystem` folder.
-5. Finish and wait for Maven dependencies to download.
-6. Open `HospitalApplication.java`.
-7. Right-click → **Run As → Java Application** (or Spring Boot App if Spring Tools is installed).
-
-## 4. Open the application
-Visit: http://localhost:8080/
-
-The first successful database connection will allow Hibernate to create/update the `Patients` table automatically (`ddl-auto=update`).
-
-## REST API endpoints
-
-| Method | URL | Purpose |
-|---|---|---|
-| POST | `/api/v1/patients` | Add patient (201) |
-| GET | `/api/v1/patients` | List all patients (200) |
-| GET | `/api/v1/patients/{patientId}` | Get one patient (200 / 404) |
-| PUT | `/api/v1/patients/{patientId}` | Update patient (200 / 404) |
-| DELETE | `/api/v1/patients/{patientId}` | Delete patient (204 / 404) |
-| GET | `/api/v1/patients/reports/admissions?start=2026-01-01&end=2026-12-31` | Admission date report |
-| GET | `/api/v1/patients/reports/ailment?ailment=Fever` | Search ailment |
-| GET | `/api/v1/patients/reports/doctor?doctor=Dr.%20Kumar` | Search by doctor |
-| GET | `/api/v1/patients/reports/doctor-counts` | Doctor-wise patient counts |
-
-## Sample POST JSON
-
-```json
-{
-  "patientName": "Aarav Sharma",
-  "age": 35,
-  "gender": "Male",
-  "admissionDate": "2026-11-28",
-  "ailment": "Fever",
-  "assignedDoctor": "Dr. Kumar"
-}
+``` sql
+CREATE DATABASE hospital_db;
 ```
 
-## Validation and rubric alignment
-- Frontend uses native required/min/max/maxlength constraints and JavaScript checks for age, date ranges, and future admission dates.
-- Backend DTO uses Jakarta Bean Validation (`@NotBlank`, `@Size`, `@Min`, `@Max`, `@Pattern`, `@NotNull`, and `@PastOrPresent`).
-- `GlobalExceptionHandler` returns structured JSON for validation failures (400), invalid requests (400), and missing patients (404).
-- The controller returns 201 for creation, 200 for successful reads/updates, and 204 for deletion.
-- Report query strings are built with `URLSearchParams` to safely encode filter values.
+### 3. Configure environment variables
 
-## Architecture
-- Presentation: `PatientController`
-- Business logic: `PatientService`, `PatientServiceImpl`
-- Persistence: `PatientRepository`
-- Database mapping: `Patient` entity
-- DTO validation and error responses: `PatientDTO`, `GlobalExceptionHandler`
-- Frontend: `static/index.html`, `static/css/style.css`, `static/js/app.js`
+Set `DB_URL`, `DB_USERNAME`, and `DB_PASSWORD` for your local MySQL
+database. Keep credentials out of source control.
 
-All patient data is fetched from and saved to MySQL through the REST API. No hardcoded patient array is used as the data store.
+### 4. Build the project
 
-## Patient number behavior
-- `PatientID` is generated automatically by MySQL/JPA using `IDENTITY` auto-increment.
-- The Add Patient form does not let users type a patient number. After saving, the UI displays the generated patient number returned by the API.
-- The Update Patient tab first finds the patient by patient number, then loads the existing details for editing.
-- The Delete Patient tab first finds and previews the patient by patient number, then asks for confirmation before deleting.
+``` bash
+mvn clean package -DskipTests
+```
 
+### 5. Run the application
 
-## Doctor and ailment suggestions; today's admission date
-- Add Patient and Update Patient forms provide selectable suggestions for common doctor names and ailments. You can also type a different value.
-- The Add Patient admission date is automatically pre-filled with the computer's current local date. After adding a patient, the form resets to today's date again.
-- The date remains editable if the patient was admitted on a different day.
+``` bash
+java -jar target/hospital-management-system-0.0.1-SNAPSHOT.jar
+```
 
-### Admission date validation
-- The Add and Update forms set the maximum selectable admission date to today.
-- The browser-side JavaScript rejects future dates with a clear message.
-- The backend also enforces `@PastOrPresent`, so future dates are rejected even if a request bypasses the browser.
+### 6. Open the application
 
+Visit `http://localhost:8080`.
 
-### Patient-name validation and refreshed interface
-- Patient names accept Unicode letters, spaces, hyphens, and apostrophes (for example: Rehan, Mary Jane, Anne-Marie, O'Connor).
-- Digits and other symbols are rejected in both Add and Update forms; backend DTO validation enforces the same rule.
-- The frontend stylesheet has a refreshed responsive light interface.
+## API Endpoints
 
+The patient API base path observed in the deployed application is
+`/api/v1/patients`.
 
-### Recent UI and validation update
-- Navigation actions are arranged in a left-side vertical sidebar (responsive on mobile).
-- Patient names are validated live; numeric-only names and special characters are rejected with a clear message on Add and Update.
-- Backend DTO applies the same patient-name rule.
+  Method   Endpoint             Purpose
+  -------- -------------------- -------------------------
+  POST     `/api/v1/patients`   Create a patient record
+
+The interface also provides update, delete, view, and reporting modules.
+Confirm their exact HTTP routes in the controller source before adding
+them to this table.
+
+## Screenshots
+
+Place the latest application screenshots in the `screenshots/` folder.
+Update these paths if your repository uses different filenames.
+
+### Dashboard
+
+![Hospital Management System Dashboard](screenshots/01%20dashboard.png)
+
+### Add Patient
+
+![Add Patient](screenshots/02%20add%20patient.png)
+
+### Update Patient
+
+![Update Patient](screenshots/03%20update%20patient.png)
+
+### Delete Patient
+
+![Delete Patient](screenshots/04%20delete%20patient.png)
+
+### View Patients
+
+![View Patients](screenshots/05%20view%20patients.png)
+
+### Reports
+
+![Reports](screenshots/06%20reports.png)
+
+### Validation
+
+![Form Validation](screenshots/07%20validation.png)
+
+## Deployment
+
+The application is deployed on Railway.
+
+1.  Push the project source code to GitHub.
+2.  Create or select a Railway project and deploy the GitHub repository.
+3.  Add a MySQL service to the Railway project.
+4.  Configure the application's database environment variables using
+    Railway variable references.
+5.  Ensure the application listens on the platform-provided `PORT` (with
+    `8080` as the local fallback).
+6.  Deploy and verify the application using the live URL.
+
+**Live URL:**
+<https://hospital-management-system-production-1.up.railway.app/>
+
+## Author
+
+**Name:** Mohammed Rehan\
+**Department:** Computer Science and Engineering (CSE)\
+**College:** Alva's Institute of Engineering & Technology\
+**USN / Roll Number:** Add your USN here
+
+------------------------------------------------------------------------
+
+If you find an issue or have a suggestion, please open an issue in the
+GitHub repository.
+
 
 ## Application Screenshots
 
