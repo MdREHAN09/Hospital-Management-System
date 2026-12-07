@@ -31,21 +31,6 @@
       <div class="sidebar-note"><strong>Hospital HMS</strong><span>Patient records portal</span></div>
     </aside>
     <div class="workspace-content">
-  <datalist id="doctorOptions">
-    <option value="Dr. Arjun Kumar"><option value="Dr. Priya Sharma">
-    <option value="Dr. Rahul Mehta"><option value="Dr. Sneha Rao">
-    <option value="Dr. Mohammed Ali"><option value="Dr. Ananya Reddy">
-    <option value="Dr. Vikram Singh"><option value="Dr. Neha Patel">
-    <option value="Dr. Kiran Shetty"><option value="Dr. Sanjay Gupta">
-  </datalist>
-  <datalist id="ailmentOptions">
-    <option value="Fever"><option value="Common Cold"><option value="Flu">
-    <option value="Diabetes"><option value="Hypertension"><option value="Asthma">
-    <option value="Pneumonia"><option value="Malaria"><option value="Dengue">
-    <option value="Migraine"><option value="Fracture"><option value="Gastritis">
-    <option value="Heart Disease"><option value="Skin Allergy"><option value="Infection">
-  </datalist>
-
   <div class="tab-content">
     <section class="tab-pane fade show active pt-4" id="dashboard">
       <div class="row g-3 mb-4">
@@ -65,8 +50,8 @@
             <div class="col-md-4 col-lg-2"><label class="form-label">Age *</label><input id="addAge" class="form-control" type="number" min="0" max="120" required></div>
             <div class="col-md-8 col-lg-4"><label class="form-label">Gender *</label><select id="addGender" class="form-select" required><option value="">Choose...</option><option>Male</option><option>Female</option><option>Other</option></select></div>
             <div class="col-lg-4"><label class="form-label">Admission Date *</label><input id="addAdmissionDate" class="form-control" type="date" required></div>
-            <div class="col-lg-4"><label class="form-label">Ailment *</label><input id="addAilment" class="form-control" list="ailmentOptions" maxlength="255" placeholder="Select or type ailment" required></div>
-            <div class="col-lg-4"><label class="form-label">Assigned Doctor *</label><input id="addAssignedDoctor" class="form-control" list="doctorOptions" maxlength="100" placeholder="Select or type doctor name" required></div>
+            <div class="col-lg-4"><label class="form-label">Ailment *</label><select id="addAilment" class="form-select" required><option value="">Select ailment</option><option value="Fever">Fever</option><option value="Common Cold">Common Cold</option><option value="Flu">Flu</option><option value="Diabetes">Diabetes</option><option value="Hypertension">Hypertension</option><option value="Asthma">Asthma</option><option value="Pneumonia">Pneumonia</option><option value="Malaria">Malaria</option><option value="Dengue">Dengue</option><option value="Migraine">Migraine</option><option value="Fracture">Fracture</option><option value="Gastritis">Gastritis</option><option value="Heart Disease">Heart Disease</option><option value="Skin Allergy">Skin Allergy</option><option value="Infection">Infection</option></select></div>
+            <div class="col-lg-4"><label class="form-label">Assigned Doctor *</label><select id="addAssignedDoctor" class="form-select" required><option value="">Select doctor</option><option value="Dr. Arjun Kumar">Dr. Arjun Kumar</option><option value="Dr. Priya Sharma">Dr. Priya Sharma</option><option value="Dr. Rahul Mehta">Dr. Rahul Mehta</option><option value="Dr. Sneha Rao">Dr. Sneha Rao</option><option value="Dr. Mohammed Ali">Dr. Mohammed Ali</option><option value="Dr. Ananya Reddy">Dr. Ananya Reddy</option><option value="Dr. Vikram Singh">Dr. Vikram Singh</option><option value="Dr. Neha Patel">Dr. Neha Patel</option><option value="Dr. Kiran Shetty">Dr. Kiran Shetty</option><option value="Dr. Sanjay Gupta">Dr. Sanjay Gupta</option><option value="Dr. Mehta">Dr. Mehta</option><option value="Dr. Ananya">Dr. Ananya</option></select></div>
           </div>
           <div class="mt-4 d-flex gap-2"><button class="btn btn-primary">Save Patient</button><button class="btn btn-outline-secondary" type="reset">Clear</button></div>
         </form>
@@ -90,8 +75,8 @@
             <div class="col-md-4 col-lg-2"><label class="form-label">Age *</label><input id="updateAge" class="form-control" type="number" min="0" max="120" required></div>
             <div class="col-md-8 col-lg-4"><label class="form-label">Gender *</label><select id="updateGender" class="form-select" required><option value="">Choose...</option><option>Male</option><option>Female</option><option>Other</option></select></div>
             <div class="col-lg-4"><label class="form-label">Admission Date *</label><input id="updateAdmissionDate" class="form-control" type="date" required></div>
-            <div class="col-lg-4"><label class="form-label">Ailment *</label><input id="updateAilment" class="form-control" list="ailmentOptions" maxlength="255" placeholder="Select or type ailment" required></div>
-            <div class="col-lg-4"><label class="form-label">Assigned Doctor *</label><input id="updateAssignedDoctor" class="form-control" list="doctorOptions" maxlength="100" placeholder="Select or type doctor name" required></div>
+            <div class="col-lg-4"><label class="form-label">Ailment *</label><select id="updateAilment" class="form-select" required><option value="">Select ailment</option><option value="Fever">Fever</option><option value="Common Cold">Common Cold</option><option value="Flu">Flu</option><option value="Diabetes">Diabetes</option><option value="Hypertension">Hypertension</option><option value="Asthma">Asthma</option><option value="Pneumonia">Pneumonia</option><option value="Malaria">Malaria</option><option value="Dengue">Dengue</option><option value="Migraine">Migraine</option><option value="Fracture">Fracture</option><option value="Gastritis">Gastritis</option><option value="Heart Disease">Heart Disease</option><option value="Skin Allergy">Skin Allergy</option><option value="Infection">Infection</option></select></div>
+            <div class="col-lg-4"><label class="form-label">Assigned Doctor *</label><select id="updateAssignedDoctor" class="form-select" required><option value="">Select doctor</option><option value="Dr. Arjun Kumar">Dr. Arjun Kumar</option><option value="Dr. Priya Sharma">Dr. Priya Sharma</option><option value="Dr. Rahul Mehta">Dr. Rahul Mehta</option><option value="Dr. Sneha Rao">Dr. Sneha Rao</option><option value="Dr. Mohammed Ali">Dr. Mohammed Ali</option><option value="Dr. Ananya Reddy">Dr. Ananya Reddy</option><option value="Dr. Vikram Singh">Dr. Vikram Singh</option><option value="Dr. Neha Patel">Dr. Neha Patel</option><option value="Dr. Kiran Shetty">Dr. Kiran Shetty</option><option value="Dr. Sanjay Gupta">Dr. Sanjay Gupta</option><option value="Dr. Mehta">Dr. Mehta</option><option value="Dr. Ananya">Dr. Ananya</option></select></div>
           </div>
           <div class="mt-4 d-flex gap-2"><button class="btn btn-primary">Update Patient</button><button class="btn btn-outline-secondary" type="button" id="cancelUpdateBtn">Cancel</button></div>
         </form>
@@ -128,8 +113,8 @@
         </ul>
         <div class="tab-content">
           <form id="admissionReport" class="tab-pane fade show active row g-2"><div class="col-md-4"><label class="form-label">Start</label><input id="startDate" class="form-control" type="date" required></div><div class="col-md-4"><label class="form-label">End</label><input id="endDate" class="form-control" type="date" required></div><div class="col-md-4 d-flex align-items-end"><button class="btn btn-primary w-100">Generate Report</button></div></form>
-          <form id="ailmentReport" class="tab-pane fade row g-2"><div class="col-md-8"><label class="form-label">Ailment</label><input id="reportAilment" class="form-control" required></div><div class="col-md-4 d-flex align-items-end"><button class="btn btn-primary w-100">Search</button></div></form>
-          <form id="doctorReport" class="tab-pane fade row g-2"><div class="col-md-8"><label class="form-label">Doctor</label><input id="reportDoctor" class="form-control" required></div><div class="col-md-4 d-flex align-items-end"><button class="btn btn-primary w-100">Search</button></div></form>
+          <form id="ailmentReport" class="tab-pane fade row g-2"><div class="col-md-8"><label class="form-label">Ailment</label><select id="reportAilment" class="form-select"><option value="">Select ailment</option><option value="Fever">Fever</option><option value="Common Cold">Common Cold</option><option value="Flu">Flu</option><option value="Diabetes">Diabetes</option><option value="Hypertension">Hypertension</option><option value="Asthma">Asthma</option><option value="Pneumonia">Pneumonia</option><option value="Malaria">Malaria</option><option value="Dengue">Dengue</option><option value="Migraine">Migraine</option><option value="Fracture">Fracture</option><option value="Gastritis">Gastritis</option><option value="Heart Disease">Heart Disease</option><option value="Skin Allergy">Skin Allergy</option><option value="Infection">Infection</option></select></div><div class="col-md-4 d-flex align-items-end"><button class="btn btn-primary w-100">Search</button></div></form>
+          <form id="doctorReport" class="tab-pane fade row g-2"><div class="col-md-8"><label class="form-label">Doctor</label><select id="reportDoctor" class="form-select"><option value="">Select doctor</option><option value="Dr. Arjun Kumar">Dr. Arjun Kumar</option><option value="Dr. Priya Sharma">Dr. Priya Sharma</option><option value="Dr. Rahul Mehta">Dr. Rahul Mehta</option><option value="Dr. Sneha Rao">Dr. Sneha Rao</option><option value="Dr. Mohammed Ali">Dr. Mohammed Ali</option><option value="Dr. Ananya Reddy">Dr. Ananya Reddy</option><option value="Dr. Vikram Singh">Dr. Vikram Singh</option><option value="Dr. Neha Patel">Dr. Neha Patel</option><option value="Dr. Kiran Shetty">Dr. Kiran Shetty</option><option value="Dr. Sanjay Gupta">Dr. Sanjay Gupta</option><option value="Dr. Mehta">Dr. Mehta</option><option value="Dr. Ananya">Dr. Ananya</option></select></div><div class="col-md-4 d-flex align-items-end"><button class="btn btn-primary w-100">Search</button></div></form>
         </div>
         <hr><div class="d-flex justify-content-between"><h6>Report Results</h6><span id="reportCount" class="badge text-bg-primary">0 records</span></div>
         <div class="table-responsive"><table class="table"><thead><tr><th>ID</th><th>Name</th><th>Age</th><th>Gender</th><th>Admission</th><th>Ailment</th><th>Doctor</th></tr></thead><tbody id="reportRows"><tr><td colspan="7">Choose a report and run it.</td></tr></tbody></table></div>
